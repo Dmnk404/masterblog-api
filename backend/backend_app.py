@@ -47,6 +47,33 @@ def delete_post(id):
 
     return jsonify({"message": f"Post with id {id} has been deleted successfully."}), 200
 
+@app.route('/api/posts/<int:id>', methods=['PUT'])
+def update_post(id):
+    data = request.get_json()
+
+    post_to_update = next((post for post in POSTS if post["id"] == id), None)
+    if not post_to_update:
+        return jsonify({"error": f"Post with id {id} not found."}), 404
+
+    if "title" in data:
+        post_to_update["title"] = data["title"]
+    if "content" in data:
+        post_to_update["content"] = data["content"]
+
+    return jsonify(post_to_update), 200
+
+@app.route('/api/posts/search', methods=['GET'])
+def search_posts():
+        title_query = request.args.get("title", "").lower()
+        content_query = request.args.get("content", "").lower()
+
+        results = [
+            post for post in POSTS
+            if (title_query and title_query in post["title"].lower())
+               or (content_query and content_query in post["content"].lower())
+        ]
+
+        return jsonify(results), 200
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=5002, debug=True)
