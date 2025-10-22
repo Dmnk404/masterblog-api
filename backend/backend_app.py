@@ -91,8 +91,8 @@ def create_post():
     }
     """
     data = request.get_json()
-    if not data or "title" not in data or "content" not in data or "author" not in data:
-        return jsonify({"error": "Fields 'title', 'content', and 'author' are required"}), 400
+    if not data or "title" not in data or "content" not in data:
+        return jsonify({"error": "Fields 'title' and 'content' are required"}), 400
 
     posts = load_posts()
     next_id = max([p["id"] for p in posts], default=0) + 1
@@ -101,14 +101,13 @@ def create_post():
         "id": next_id,
         "title": data["title"],
         "content": data["content"],
-        "author": data["author"],
+        "author": data.get("author", "Anonymous"),  # Default author if not provided
         "date": data.get("date", datetime.now().strftime("%Y-%m-%d"))
     }
 
     posts.append(new_post)
     save_posts(posts)
     return jsonify(new_post), 201
-
 
 @app.route('/api/posts/<int:id>', methods=['GET'])
 def get_post_by_id(id):
