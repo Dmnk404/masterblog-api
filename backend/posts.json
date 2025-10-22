@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "title": "My First Blog Post",
+        "content": "This is the body of the post.",
+        "author": "Jane Doe",
+        "date": "2025-10-21"
+    },
+    {
+        "id": 2,
+        "title": "New",
+        "content": "Works fine so far",
+        "author": "Dom",
+        "date": "2025-01-01"
+    }
+]

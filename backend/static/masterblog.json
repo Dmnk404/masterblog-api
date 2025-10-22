@@ -1,0 +1,187 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Masterblog API",
+    "version": "1.2.0",
+    "description": "A simple blogging API built with Flask. Supports CRUD operations, search, and sorting with persistent JSON-based storage."
+  },
+  "host": "localhost:5002",
+  "basePath": "/",
+  "schemes": ["http"],
+  "tags": [
+    {
+      "name": "Post",
+      "description": "Operations related to blog posts"
+    }
+  ],
+  "paths": {
+    "/api/posts": {
+      "get": {
+        "summary": "Retrieve all blog posts",
+        "description": "Returns all posts. Supports optional sorting by title, content, author, or date.",
+        "produces": ["application/json"],
+        "tags": ["Post"],
+        "parameters": [
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Field to sort by (title, content, author, date)",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "description": "Sort direction (asc or desc)",
+            "required": false,
+            "type": "string",
+            "default": "asc"
+          }
+        ],
+        "responses": {
+          "200": { "description": "List of posts returned successfully" },
+          "400": { "description": "Invalid sort field or direction" }
+        }
+      },
+      "post": {
+        "summary": "Create a new blog post",
+        "description": "Adds a new post to the JSON storage file. The ID and current date are generated automatically if not provided.",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["Post"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": ["title", "content", "author"],
+              "properties": {
+                "title": { "type": "string", "example": "My First Blog Post" },
+                "content": { "type": "string", "example": "This is the body of the post." },
+                "author": { "type": "string", "example": "Jane Doe" },
+                "date": { "type": "string", "example": "2025-10-21" }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": { "description": "Post created successfully" },
+          "400": { "description": "Missing required fields" }
+        }
+      }
+    },
+    "/api/posts/{id}": {
+      "get": {
+        "summary": "Get a post by ID",
+        "description": "Retrieves a single post by its unique ID.",
+        "produces": ["application/json"],
+        "tags": ["Post"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "The unique ID of the post"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Post retrieved successfully" },
+          "404": { "description": "Post not found" }
+        }
+      },
+      "put": {
+        "summary": "Update a post by ID",
+        "description": "Updates a blog post and saves changes to the JSON file.",
+        "consumes": ["application/json"],
+        "produces": ["application/json"],
+        "tags": ["Post"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "The unique ID of the post"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string", "example": "Updated Title" },
+                "content": { "type": "string", "example": "Updated content of the post." },
+                "author": { "type": "string", "example": "Jane Doe" },
+                "date": { "type": "string", "example": "2025-10-22" }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Post updated successfully" },
+          "404": { "description": "Post not found" }
+        }
+      },
+      "delete": {
+        "summary": "Delete a post by ID",
+        "description": "Removes a post from the JSON file.",
+        "tags": ["Post"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "description": "The unique ID of the post"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Post deleted successfully" },
+          "404": { "description": "Post not found" }
+        }
+      }
+    },
+    "/api/posts/search": {
+      "get": {
+        "summary": "Search for posts",
+        "description": "Searches posts by title, content, author, or date. Returns any post containing the search term(s).",
+        "produces": ["application/json"],
+        "tags": ["Post"],
+        "parameters": [
+          {
+            "name": "title",
+            "in": "query",
+            "type": "string",
+            "description": "Search term for title"
+          },
+          {
+            "name": "content",
+            "in": "query",
+            "type": "string",
+            "description": "Search term for content"
+          },
+          {
+            "name": "author",
+            "in": "query",
+            "type": "string",
+            "description": "Search term for author"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "type": "string",
+            "description": "Search term for date"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Search completed successfully" }
+        }
+      }
+    }
+  },
+  "definitions": {}
+}
